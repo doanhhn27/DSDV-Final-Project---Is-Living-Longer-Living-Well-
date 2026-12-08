@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Life expectancy vs healthy life expectancy (WHO, 2000–2021) for 183 countries.">
+  <title>Is Living Longer Living Well?</title>
+  <link rel="icon" href="data:,">
+  <!-- Japandi fonts: serif for headings, sans for body; fall back to system fonts when offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="eyebrow">WHO data · 183 countries · 2000–2021</p>
+    <h1>Is Living Longer Living Well?</h1>
+    <p class="subtitle">
+      Compare <strong class="k-le">life expectancy (LE)</strong> with
+      <strong class="k-hale">healthy life expectancy (HALE)</strong>.
+      The gap between them is the number of years lived in poor health.
+    </p>
+  </header>
+
+  <div class="toolbar">
+    <nav id="view-buttons" class="buttons" aria-label="Choose a view">
+      <button type="button" data-view="A">Country timeline</button>
+      <button type="button" data-view="B">Compare countries</button>
+      <button type="button" data-view="C">World map</button>
+    </nav>
+
+    <section class="controls" aria-label="Filters">
+      <div id="sex-buttons" class="buttons" role="group" aria-label="Sex">
+        <button type="button" data-sex="both">Both sexes</button>
+        <button type="button" data-sex="female">Female</button>
+        <button type="button" data-sex="male">Male</button>
+      </div>
+      <label id="country-control">Country
+        <input id="country-input" list="country-list" placeholder="Type to search" autocomplete="off">
+        <datalist id="country-list"></datalist>
+      </label>
+    </section>
+  </div>
+
+  <main>
+    <div class="chart-head">
+      <ul id="legend" class="legend" aria-label="Legend">
+        <li><span class="dot le" aria-hidden="true"></span>Life expectancy (LE)</li>
+        <li><span class="dot hale" aria-hidden="true"></span>Healthy life expectancy (HALE)</li>
+        <li><span class="bar" aria-hidden="true"></span>Healthy gap (LE − HALE)</li>
+        <li><span class="dot ghost" aria-hidden="true"></span>Same country in 2000</li>
+      </ul>
+      <p id="hint" class="hint" aria-live="polite"></p>
+    </div>
+
+    <div id="view-A" class="view"></div>
+    <div id="view-B" class="view" hidden></div>
+    <div id="view-C" class="view" hidden></div>
+    <div id="year-slider" hidden></div>
+  </main>
+
+  <footer>
+    <p> Source: WHO Global Health Observatory (World Health Organization, 2023), obtained via the
+    <a href="https://doi.org/10.18157/QoGStdJan25" target="_blank" rel="noopener">Quality of Government Standard Dataset, Jan25</a>
+    (Teorell et al., 2025). The healthy gap (LE − HALE) was calculated by the authors and is not endorsed by WHO.
+    </p>
+    <p>Values are modelled estimates and carry uncertainty. Some country–years have no data and are shown as missing.</p>
+  </footer>
+
+  <!-- Load order matters: library → data → shared modules → views → app.js -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/tooltip.js"></script>
+  <script src="js/slider.js"></script>
+  <script src="js/views/viewA.js"></script>
+  <script src="js/views/viewB.js"></script>
+  <script src="js/views/viewC.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

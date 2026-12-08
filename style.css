@@ -1,0 +1,259 @@
+/* =========================================================
+   Is Living Longer Living Well? — shared styles for all 3 views
+   Style: Japandi (warm neutrals, charcoal ink, thin lines, calm space)
+   Data colours (DO NOT change): blue = LE, orange = HALE, grey = gap
+   ========================================================= */
+:root {
+  /* Data colours */
+  --le: #1f77b4;
+  --hale: #ff7f0e;
+  --gap: #9aa0a6;
+
+  /* Interface colours: linen, paper, charcoal ink, light oak */
+  --page: #f3efe7;    /* linen background */
+  --card: #fbf9f4;    /* rice-paper panel */
+  --ink: #2e2b27;     /* charcoal (sumi) */
+  --muted: #7a736a;   /* warm grey text */
+  --line: #e2dbcf;    /* hairline borders */
+  --soft: #ebe5da;    /* segmented control track */
+  --wood: #a5865f;    /* light oak accent */
+
+  --radius: 4px;
+  --serif: "Shippori Mincho", "Noto Serif JP", Georgia, "Times New Roman", serif;
+  --sans: "Zen Kaku Gothic New", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  color-scheme: light; /* the views draw dark text, so no dark mode yet */
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { background: var(--page); }
+body {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 48px 24px 56px;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Header ---------- */
+.site-header { margin-bottom: 36px; }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--wood);
+}
+.eyebrow::before {              /* short oak line, like a brush stroke */
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--wood);
+}
+h1 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: clamp(30px, 4.4vw, 46px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: .01em;
+}
+.subtitle { margin: 0; max-width: 60ch; font-size: 17px; color: var(--muted); }
+.subtitle strong { font-weight: 700; }
+.subtitle .k-le { color: var(--le); }
+.subtitle .k-hale { color: var(--hale); }
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.controls { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; }
+
+/* Segmented button groups (view and sex) */
+.buttons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--soft);
+}
+button {
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+button:hover { color: var(--ink); background: var(--card); }
+button[aria-pressed="true"] { background: var(--ink); color: var(--card); }
+#view-buttons button { padding: 9px 20px; font-size: 16px; }
+
+/* Country search box */
+#country-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+input {
+  width: 240px;
+  max-width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+input::placeholder { color: #a9a197; }
+input:hover { border-color: #cfc6b8; }
+
+/* Clear focus ring for keyboard users */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+button:focus-visible { outline-offset: 1px; }
+
+/* ---------- Chart panel ---------- */
+main {
+  padding: 28px 28px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.legend li { display: inline-flex; align-items: center; }
+.dot, .bar { display: inline-block; flex: none; margin-right: 8px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot.le { background: var(--le); }
+.dot.hale { background: var(--hale); }
+.dot.ghost { background: var(--card); border: 1.5px solid var(--ink); }
+.bar { width: 26px; height: 5px; border-radius: 3px; background: var(--gap); }
+
+.hint { margin: 0; font-size: 14px; font-style: italic; color: var(--muted); }
+
+/* Drawing area for views A, B, C */
+.view { min-height: 440px; position: relative; }
+.view svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+
+/* Chart text: larger than d3.axis's default 10px, easier to read on video */
+.view svg text { font-family: var(--sans); }
+.view .tick text { font-size: 13px; fill: var(--muted); }
+.view .tick line { stroke: var(--line); }
+.view .domain { stroke: #cbc2b4; }
+.view .axis-label, .view .axis-title { font-size: 14px; font-weight: 700; fill: var(--ink); }
+
+/* Placeholder box (when a view has nothing to show yet) */
+.placeholder {
+  display: inline-block;
+  padding: 10px 14px;
+  border: 1px dashed #cbc2b4;
+  border-radius: var(--radius);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* ---------- Year slider (views B and C) ---------- */
+#year-slider {
+  margin-top: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+#year-slider input[type="range"] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+#year-slider button {
+  border-color: var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+#year-slider button:hover { background: var(--soft); }
+
+/* ---------- Tooltip (tooltip.js) ---------- */
+.tooltip {
+  position: fixed;
+  z-index: 10;
+  max-width: 280px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--card);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 8px 24px rgba(46, 43, 39, .18);
+  pointer-events: none;
+  white-space: pre-line;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: 28px;
+  font-size: 13px;
+  color: var(--muted);
+}
+footer p { margin: 0 0 4px; max-width: 80ch; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  body { padding: 28px 14px 36px; }
+  .site-header { margin-bottom: 24px; }
+  main { padding: 16px 14px; }
+  .toolbar { flex-direction: column; align-items: stretch; }
+  #view-buttons button { flex: 1 1 auto; padding: 8px 10px; font-size: 15px; }
+  #country-control { flex-wrap: wrap; }
+  input { width: 100%; }
+  .view { min-height: 360px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
